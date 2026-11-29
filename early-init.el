@@ -1,5 +1,7 @@
 ;;; early-init.el --- Emacs 27+ pre-initialisation config -*- lexical-binding: t -*-
 
+(setq native-comp-jit-compilation t)
+
 (let ((elpa-dir (expand-file-name "elpa/" user-emacs-directory)))
   ;; Find dir start with benchmark-init-
   (let ((match (directory-files elpa-dir t "^benchmark-init-[0-9.]+" t)))

@@ -9,18 +9,22 @@
 ;; Font settings
 (require 'fonts)
 
-;; Verilog
-(require 'verilog)
-
 ;; Completion
 (require 'completion)
 
-;; Meow
-(add-hook 'after-init-hook #'(lambda ()
-                              (require 'my-meow)
-                              (meow-global-mode 1)))
+;; Verilog
+(require 'verilog)
+
+;; JSON
+(require 'my-json)
+
+;; Org
+(require 'my-org)
 
 ;; Custom file
+(let ((my-el-file "~/.emacs.d/lisp/my.el"))
+  (when (file-exists-p my-el-file)
+    (load "~/.emacs.d/lisp/my.el")))
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (when (file-exists-p custom-file)
   (load custom-file))
