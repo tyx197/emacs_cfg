@@ -94,14 +94,15 @@
 (when my-default-frame-left
   (push `(left . ,my-default-frame-left) default-frame-alist))
 
-;; Disable GUI miscs.
-(push '(menu-bar-lines . 0)   default-frame-alist)
-(push '(tool-bar-lines . 0)   default-frame-alist)
-(push '(vertical-scroll-bars) default-frame-alist)
-(setq-default blink-cursor-mode nil)
+;; GUI defaults: menu bar, tool bar and scroll bars stay enabled.
 (setq-default frame-inhibit-implied-resize t)
 (setq inhibit-startup-screen t)
 (setq initial-scratch-message nil)
+
+;; Thin vertical bar cursor, blinking.
+(setq-default cursor-type 'bar)
+(setq cursor-bar-width 2)
+(push '(cursor-type . bar) default-frame-alist)
 
 ;; Setting frame font
 (when my-default-font

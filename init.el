@@ -6,6 +6,9 @@
 ;; Basic core settings
 (require 'core-settings)
 
+;; Mouse & keyboard interaction
+(require 'my-mouse)
+
 ;; Font settings
 (require 'fonts)
 
