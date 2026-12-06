@@ -6,6 +6,7 @@
 /transient/
 /eshell/
 *.elc
+/user-lisp/.user-lisp-autoloads.el
 
 # Vendored / downloaded in place
 /site-lisp/

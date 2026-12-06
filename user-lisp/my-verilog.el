@@ -1,4 +1,4 @@
-;;; verilog.el --- Verilog settings & file header  -*- lexical-binding: t -*-
+;;; my-verilog.el --- Verilog settings & file header  -*- lexical-binding: t -*-
 
 ;; Indent
 (setq verilog-indent-level               4
@@ -17,6 +17,12 @@
       verilog-auto-reset-widths          t
       verilog-assignment-delay           "#1 "
       verilog-auto-lineup                nil)
+
+;; Eglot
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(verilog-mode . ("slang-server" "--stdio"))))
+(add-hook 'verilog-mode-hook #'eglot-ensure)
 
 ;; File header insert function
 (defun my/insert-verilog-file-header ()
@@ -56,5 +62,5 @@
     (insert "\n\n\n\n")
     (insert "endmodule\n")))
 
-(provide 'verilog)
-;;; verilog.el ends here
+(provide 'my-verilog)
+;;; my-verilog.el ends here

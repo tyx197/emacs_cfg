@@ -1,7 +1,7 @@
 ;;; init.el --- Modular Emacs configuration entrance -*- lexical-binding: t -*-
 
-;; Add submodule lisp direcotry to load path
-(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+;; `user-lisp/' is added to `load-path' automatically by Emacs 31+
+;; (`prepare-user-lisp'), so no explicit `add-to-list' is needed here.
 
 ;; Basic core settings
 (require 'core-settings)
@@ -9,14 +9,14 @@
 ;; Mouse & keyboard interaction
 (require 'my-mouse)
 
-;; Font settings
-(require 'fonts)
+;; Fonts (variables and `my/set-font-faces' are defined in early-init.el)
+(my/set-font-faces)
 
 ;; Completion
 (require 'completion)
 
 ;; Verilog
-(require 'verilog)
+(require 'my-verilog)
 
 ;; JSON
 (require 'my-json)
