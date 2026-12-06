@@ -24,10 +24,8 @@
 ;; Org
 (require 'my-org)
 
-;; Custom file
-(let ((my-el-file "~/.emacs.d/lisp/my.el"))
-  (when (file-exists-p my-el-file)
-    (load "~/.emacs.d/lisp/my.el")))
+;; Custom settings
+(require 'my)
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (when (file-exists-p custom-file)
   (load custom-file))
